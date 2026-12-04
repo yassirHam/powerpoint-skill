@@ -17,6 +17,39 @@
 
 ---
 
+## Why `powerpoint-skill`? (Key Benefits)
+
+Most AI-generated PowerPoint scripts produce broken layouts, overlapping elements, unclickable transparent buttons, and PowerPoint's dreaded **"PowerPoint found a problem with content... Repair"** dialog. These skills eliminate every one of those failure modes:
+
+| Problem with default AI `.pptx` scripts | Fixed by `powerpoint-skill` |
+| --- | --- |
+| Generic pastel pill buttons & cramped default bullets | Strict 16:9 Swiss editorial grid (`Sitka Display` + `Bahnschrift` `spc="160"`) & left-accent cards |
+| Shapes overlap hidden 3D `.glb` models (`mc:AlternateContent`) | Raw XML bounding-box scanning keeps every element clear of `!!neuron3d` / `!!box3d` |
+| Deleting animated shapes triggers PowerPoint's Repair prompt | `<p:timing>` `spid` checks + unique `max_id + 100` `cNvPr` allocation + CLI validator (`0` errors) |
+| Embedded `.mp4` videos fail with missing codecs on other PCs | Native auto-playing looping Pillow GIF simulations (zero codec dependencies) |
+| Transparent (`noFill`) hyperlink buttons miss mouse clicks | Solid-fill bidirectional hyperlink buttons (`ppaction://hlinksldjump`) wired to hidden `show="0"` annexes |
+
+---
+
+## Short End-to-End Demonstration
+
+<p align="center">
+  <img src="assets/workflow-demo.gif" alt="powerpoint-skill 4-step workflow demo" width="100%" />
+</p>
+
+```bash
+# 1. Install skills into Claude Code, Cursor, Antigravity, or Codex
+npx skills add yassirHam/powerpoint-skill
+
+# 2. Ask your agent to build or upgrade slides (see practical recipes below)
+
+# 3. Verify zero OOXML corruption before opening in PowerPoint
+python skills/pptx-ooxml-integrity-validator/scripts/validate_pptx.py deck.pptx
+# -> Validated 66 slides in 'deck.pptx'. Total OOXML errors: 0
+```
+
+---
+
 ## Live Output Showcase
 
 Every visual below was generated and embedded directly into PowerPoint using the skills in this repository—auto-playing natively in Slideshow mode with zero missing codecs and zero OOXML repair prompts.
@@ -104,17 +137,27 @@ Following the [Agent Skills specification](https://github.com/anthropics/skills)
 
 ---
 
-## Example Prompts
+## Practical Usage Recipes
 
+**1. Add a hidden interactive backup slide with a looping simulation**
 ```text
-Add a hidden example slide for Slide 4 with a looping animated 5-sensor GIF,
-wire a theme-matched solid-fill hyperlink button clear of !!neuron3d,
-and validate 0 OOXML errors.
+Create a hidden backup slide (show="0") illustrating 5 irregular sensor streams
+with a looping Pillow GIF, add a solid-fill hyperlink button on Slide 4 clear of
+!!neuron3d, wire a "← RETOUR · SLIDE 4" return button, and run validate_pptx.py.
 ```
 
+**2. Rebuild a concept slide with animated physics**
 ```text
-Rebuild Slide 15 with an animated two-springs physics GIF matching our Swiss
-indigo/teal palette, preserve all other slides untouched, and run validate_pptx.py.
+Rebuild Slide 15 on the 16:9 Swiss grid with a looping animated two-springs GIF
+matching our #2A206B / #00A693 palette, clear <p:timing> safely, and preserve
+all other slides untouched.
+```
+
+**3. Audit & repair an existing deck before a live defense**
+```text
+Run pptx-ooxml-integrity-validator on presentation.pptx, fix any duplicate cNvPr
+IDs colliding with 3D .glb models or dangling <p:timing> spid references, and
+re-verify 0 OOXML errors.
 ```
 
 ---
